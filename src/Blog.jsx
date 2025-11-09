@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import { Header } from './components';
+import { Header, Footer } from './components';
 import styled from 'styled-components';
 
 const AppColumn = styled.div`
@@ -15,7 +15,7 @@ const AppColumn = styled.div`
 const Content = styled.div`
   padding: 120px 0;
 `;
-const Footer = () => <div>Подвал</div>;
+
 const H2 = styled.h2`
   text-align: center;
   color: brown;
