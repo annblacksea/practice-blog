@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
-const IconContaiener = ({ className, id, size, margin }) => (
-  <div className={className}>
+const IconContaiener = ({ className, id, size, margin, ...props }) => (
+  <div className={className} {...props}>
     <i className={`fa ${id}`} aria-hidden="true" />
   </div>
 );

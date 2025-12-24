@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import { Header, Footer } from './components';
 import styled from 'styled-components';
+import { Authorization } from './pages/authorization';
 
 const AppColumn = styled.div`
   display: flex;
@@ -16,20 +17,14 @@ const Content = styled.div`
   padding: 120px 0;
 `;
 
-const H2 = styled.h2`
-  text-align: center;
-  color: brown;
-`;
-
 export const Blog = () => {
   return (
     <AppColumn>
       <Header />
       <Content>
-        <H2>Контент страницы</H2>
         <Routes>
           <Route path="/" element={<p>Главная страница</p>} />
-          <Route path="/login" element={<p>Авторизация</p>} />
+          <Route path="/login" element={<Authorization />} />
           <Route path="/register" element={<p>Регистрация</p>} />
           <Route path="/users" element={<p>Пользователи</p>} />
           <Route path="/post/:postId" element={<p>Пользователи</p>} />
