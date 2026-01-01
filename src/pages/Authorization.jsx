@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, Navigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { server } from '../bff';
-import { Button, H2, Input } from '../components';
+import { AuthFormError, Button, H2, Input } from '../components';
 import { setUser } from '../actions';
 import { useDispatch, useStore, useSelector } from 'react-redux';
 import styled from 'styled-components';
 import { selectUserRole } from '../selectors';
 import { ROLE } from '../constants/role';
+import { useResetForm } from '../hooks';
 
 const authFormSchema = yup.object().shape({
   login: yup
@@ -39,12 +40,6 @@ const StyledLink = styled(Link)`
   text-decoration: underline;
 `;
 
-const ErrorMessage = styled.div`
-  margin: 10px 0 0;
-  padding: 10px;
-  background-color: #fcadad;
-`;
-
 const AuthorizationContainer = ({ className }) => {
   const {
     register,
@@ -60,20 +55,8 @@ const AuthorizationContainer = ({ className }) => {
 
   const dispatch = useDispatch();
   // const navigate = useNavigate();
-  const store = useStore(); //доступ к store
 
-  useEffect(() => {
-    let currentWasLogout = store.getState().app.wasLogout; //значение поля в store
-    return store.subscribe(() => {
-      //метод в объекте store, подписка на изменения в state
-      let previousWasLogout = currentWasLogout;
-      currentWasLogout = store.getState().app.wasLogout;
-
-      if (currentWasLogout !== previousWasLogout) {
-        reset(); //вызов функции ReactForm, кот. сбрасывает значение полей
-      }
-    });
-  }, [reset, store]);
+  useResetForm(reset);
 
   const onSubmit = ({ login, password }) => {
     //вместо реального fetch, обращение к bff
@@ -115,7 +98,7 @@ const AuthorizationContainer = ({ className }) => {
         <Button type="submit" disabled={!!formError}>
           Авторизоваться
         </Button>
-        {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+        {errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
         <StyledLink to="/register">Регистрация</StyledLink>
       </form>
     </div>

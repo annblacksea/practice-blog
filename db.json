@@ -6,13 +6,46 @@
       "password": "qwerty123",
       "registed_at": "2025-11-03",
       "role_id": "0"
+    },
+    {
+      "login": "ivan",
+      "password": "qwerty123",
+      "registed_at": "2059-09-17 06:16",
+      "role_id": 2,
+      "id": "UnJEGnO"
+    },
+    {
+      "login": "ivan2",
+      "password": "qwerty123",
+      "registed_at": "2060-02-28 17:38",
+      "role_id": 2,
+      "id": "7d0g9Na"
+    },
+    {
+      "login": "Ann",
+      "password": "qwerty123",
+      "registed_at": "2040-07-29 21:46",
+      "role_id": 2,
+      "id": "twE5j5_"
     }
   ],
   "roles": [
-    { "id": 0, "name": "Администратор" },
-    { "id": 1, "name": "Модератор" },
-    { "id": 2, "name": "Читатель" },
-    { "id": 3, "name": "Гость" }
+    {
+      "id": 0,
+      "name": "Администратор"
+    },
+    {
+      "id": 1,
+      "name": "Модератор"
+    },
+    {
+      "id": 2,
+      "name": "Читатель"
+    },
+    {
+      "id": 3,
+      "name": "Гость"
+    }
   ],
   "posts": [
     {

@@ -33,15 +33,15 @@ export const server = {
 
   //регистрация пользователя
   async register(regLogin, regPassword) {
-    const user = await getUser(regLogin);
+    const existedUser = await getUser(regLogin);
 
     //проверка существования такого же логина пользователя
-    if (user) {
+    if (existedUser) {
       return { error: 'Такой логин уже занят', res: null };
     }
 
     //отправка данных нового пользователя на сервер
-    await addUser(regLogin, regPassword);
+    const user = await addUser(regLogin, regPassword);
 
     //отдаем пользователю доступ к сессии
     return {
